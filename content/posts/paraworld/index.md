@@ -4,6 +4,7 @@ description: A tiny browser-sized city builder — zone, watch the economy, try 
 date: 2026-10-01
 draft: false
 slug: /projects/paraworld
+live: https://paraworld.fly.dev
 tags:
   - Game
   - Simulation

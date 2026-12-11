@@ -4,6 +4,7 @@ description: A shared, curl-able knowledge base of fixes for the errors develope
 date: 2026-07-01
 draft: false
 slug: /projects/hitchpedia
+live: https://hitchpedia.fly.dev
 tags:
   - Projects
   - Agents

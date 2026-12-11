@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet';
 import styled from 'styled-components';
 import { Layout } from '@components';
+import { IconExternal } from '@components/icons';
 
 const StyledPostContainer = styled.main`
   max-width: 1000px;
@@ -13,6 +14,26 @@ const StyledPostHeader = styled.header`
   margin-bottom: 50px;
   .tag {
     margin-right: 10px;
+  }
+  .live-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: var(--fz-sm);
+    text-decoration: none;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
   }
 `;
 const StyledPostContent = styled.div`
@@ -52,7 +73,7 @@ const StyledPostContent = styled.div`
 
 const PostTemplate = ({ data, location }) => {
   const { frontmatter, html } = data.markdownRemark;
-  const { title, date, tags } = frontmatter;
+  const { title, date, tags, live } = frontmatter;
 
   return (
     <Layout location={location}>
@@ -83,6 +104,12 @@ const PostTemplate = ({ data, location }) => {
                 </Link>
               ))}
           </p>
+          {live && (
+            <a className="live-link" href={live} target="_blank" rel="noreferrer">
+              <IconExternal />
+              {live.replace(/^https?:\/\//, '')}
+            </a>
+          )}
         </StyledPostHeader>
 
         <StyledPostContent dangerouslySetInnerHTML={{ __html: html }} />
@@ -108,6 +135,7 @@ export const pageQuery = graphql`
         date
         slug
         tags
+        live
       }
     }
   }
