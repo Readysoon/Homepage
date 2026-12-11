@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import { srConfig } from '@config';
 import sr from '@utils/sr';
 import { Layout } from '@components';
-import { IconBookmark } from '@components/icons';
+import { IconBookmark, IconExternal } from '@components/icons';
 import { usePrefersReducedMotion } from '@hooks';
 
 const projects = [
@@ -17,6 +17,7 @@ const projects = [
     slug: '/projects/paraworld',
     date: '2026-10',
     tags: ['Game', 'Simulation', 'Three.js'],
+    live: 'https://paraworld.fly.dev',
   },
   {
     title: 'Hitchpedia',
@@ -25,6 +26,7 @@ const projects = [
     slug: '/projects/hitchpedia',
     date: '2026-07',
     tags: ['Python', 'FastAPI', 'Postgres', 'Agents'],
+    live: 'https://hitchpedia.fly.dev',
   },
 ];
 
@@ -163,6 +165,28 @@ const StyledProject = styled.li`
       }
     }
   }
+
+  .project__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: var(--fz-xxs);
+    text-decoration: none;
+    width: auto;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
 `;
 
 const formatDate = str => {
@@ -229,6 +253,18 @@ const ProjectsPage = ({ location }) => {
                     ))}
                   </ul>
                 </footer>
+
+                {project.live && (
+                  <a
+                    className="project__live"
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={e => e.stopPropagation()}>
+                    <IconExternal />
+                    {project.live.replace(/^https?:\/\//, '')}
+                  </a>
+                )}
               </div>
             </StyledProject>
           ))}
